@@ -28,3 +28,9 @@ Given a x-character binary string, check whether it contains four consecutive
 Input:  1010111
 Output: True
 ```
+
+Run:
+
+```bash
+python second.py
+```
