@@ -3,16 +3,23 @@ def has_circular_ones_with_py(binary_string, search_string):
 
 
 def has_circular_ones_none_py(binary_string, search_string):
-    extended_binary_string = binary_string + binary_string[: len(search_string) - 1]
-
-    extended_length = len(extended_binary_string)
+    binary_length = len(binary_string)
     search_length = len(search_string)
 
-    for bit_index in range(extended_length - search_length + 1):
-        if (
-            extended_binary_string[bit_index : bit_index + search_length]
-            == search_string
-        ):
+    if search_length > binary_length:
+        return False
+
+    for start_index in range(binary_length):
+        match = True
+
+        for offset in range(search_length):
+            binary_index = (start_index + offset) % binary_length
+
+            if binary_string[binary_index] != search_string[offset]:
+                match = False
+                break
+
+        if match:
             return True
 
     return False
